@@ -1,0 +1,93 @@
+# Every setting of the experiments. Every number in the results is produced from this file:
+#
+#   python run.py --stage all                     # both datasets
+#   python run.py --stage all --dataset esc50     # one dataset
+#   python run.py --smoke --dataset esc50         # quick end-to-end check
+#
+# Paths starting with ../clap-noise-robustness point to the research repository
+# (https://github.com/EmirhanHasirci11/clap-noise-robustness). They are used only if the folder exists,
+# so ESC-50, the CLAP checkpoint and the ESC-50 clean / white-noise embeddings are not downloaded or
+# computed twice. Without that folder everything is downloaded into this repository.
+
+seed: 0
+data_dir: data                       # UrbanSound8K, DEMAND and their caches
+results_dir: results
+checkpoint_dir: ../clap-noise-robustness/checkpoints
+research_embeddings_dir: ../clap-noise-robustness/results/embeddings
+
+checkpoint_url: https://huggingface.co/lukewys/laion_clap/resolve/main/{name}.pt
+main_checkpoint: 630k-audioset-best
+template: "This is a sound of {}."
+sample_rate: 48000
+
+datasets:
+  esc50:
+    url: https://github.com/karolpiczak/ESC-50/archive/master.zip
+    data_dir: ../clap-noise-robustness/data
+    clip_seconds: 5
+    folds: [1, 2, 3, 4, 5]
+  us8k:
+    # UrbanSound8K (Salamon et al., 2014): 8732 street-sound clips of up to 4 s, 10 classes, 10 folds.
+    url: https://zenodo.org/record/1203745/files/UrbanSound8K.tar.gz?download=1
+    md5: 9aa69802bbf37fb986f71ec1483a196e
+    clip_seconds: 4
+    folds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+demand:
+  # DEMAND (Thiemann et al., 2013): ~300 s real recordings per environment, 48 kHz, channel 1 used.
+  url: https://zenodo.org/records/1227121/files/{env}_48k.zip?download=1
+  channel: 1
+  # Test environments: used ONLY to corrupt evaluation clips.
+  test_envs: [DKITCHEN, PCAFETER, STRAFFIC, TMETRO]
+  # Augmentation environments: used ONLY to build noisy support copies (same four scene
+  # categories as the test environments, but different recordings).
+  aug_envs: [DLIVING, OMEETING, SPSQUARE, TBUS]
+
+noise:
+  test_snrs_db: [20, 10, 5, 0]
+  white_test: true              # also evaluate white noise (comparison with the research project)
+  missing_test: [drop50, trunc1s]   # incomplete recordings: 50% of 100 ms frames lost / recording stops after 1 s
+  aug_snr_range_db: [0, 20]     # SNR drawn uniformly per support clip, for both augmentations
+
+fewshot:
+  shots: [1, 4, 16]
+  seeds: [0, 1, 2]
+  zs_logit_scale: 100
+  tip_alpha: [0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0]
+  tip_beta: [0.25, 0.5, 1.0, 3.0, 5.5, 7.0, 10.0]
+  lp_C: [0.01, 0.1, 1.0, 10.0, 100.0]
+  fusion_weight: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+  noise_estimator_alpha: 1.0
+  # Support / validation variants: clean = no copies, white = + white-noise copies, real = + copies with
+  # DEMAND noise from the augmentation environments. Every tuned method chooses its hyper-parameters on the
+  # validation fold: clean validation clips + the same clips with the method's own augmentation.
+  variants: [clean, white, real]
+  save_predictions_k: 4         # per-clip predictions (seed 0) for the failure analysis
+
+stress:
+  # Unreliable inputs other than noise (applied to the support set or the prompts; K and seeds below).
+  shots: [4, 16]
+  seeds: [0, 1, 2]
+  variant: real
+  label_noise: 0.3      # conflicting: 30% of support clips carry a wrong label
+  missing_classes: 0.3  # missing: 30% of the classes have no support clip
+  wrong_prompts: 0.3    # conflicting: 30% of the class prompts name another class
+
+resources:
+  measure: true
+  latency_clips: 50
+  cpu_latency_clips: 10
+
+embed:
+  batch_size: 32
+
+demo:
+  k: 4                 # support clips per class for the ESC-50 tab
+  test_fold: 1         # demo test clips come from this fold; support from the remaining pool
+  # Fixed settings for the "teach your own sounds" tab (no validation data there).
+  own_alpha: 4.0
+  own_beta: 5.5
+  own_C: 10.0
+  own_w_clean: 0.7     # audio weight on clean input (few examples: keep some trust in the text)
+  own_w_noisy: 0.9     # audio weight on very noisy input
+  own_copies: 3        # noisy copies per example

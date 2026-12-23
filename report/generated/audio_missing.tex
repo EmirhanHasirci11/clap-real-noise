@@ -1,0 +1,21 @@
+\begin{tabular}{@{}ll*{2}{ccc}@{}}
+\toprule
+& & \multicolumn{3}{c}{$K=4$} & \multicolumn{3}{c}{$K=16$} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Dataset & System & white & drop50 & trunc1s & white & drop50 & trunc1s\\
+\midrule
+ESC-50 & Text only: zero-shot & 81.0 & 77.8 & 74.2 & 81.0 & 77.8 & 74.2 \\
+ & Reference: Tip-Adapter, clean & 85.1 & 83.7 & 80.2 & 85.8 & 85.1 & 82.1 \\
+ & Audio only: probe, +noisy & 84.2 & 82.0 & 79.0 & 86.4 & 84.1 & 81.1 \\
+ & Tip-Adapter, +noisy & 85.2 & 84.6 & 80.3 & 86.1 & 85.5 & 81.9 \\
+ & Fusion, fixed weight, +noisy & 85.6 & 83.8 & 79.8 & 86.5 & 84.3 & 81.0 \\
+ & Fusion, noise-aware, +noisy & 85.6 & 83.7 & 79.7 & 86.7 & 84.6 & 81.1 \\
+\addlinespace[2pt]
+UrbanSound8K & Text only: zero-shot & 71.0 & 65.3 & 65.8 & 71.0 & 65.3 & 65.8 \\
+ & Reference: Tip-Adapter, clean & 73.8 & 68.9 & 69.4 & 75.5 & 72.8 & 73.7 \\
+ & Audio only: probe, +noisy & 67.7 & 66.9 & 69.6 & 72.6 & 73.0 & 74.8 \\
+ & Tip-Adapter, +noisy & 73.7 & 69.1 & 69.2 & 75.8 & 73.1 & 73.7 \\
+ & Fusion, fixed weight, +noisy & 71.4 & 68.3 & 69.8 & 73.1 & 73.1 & 74.8 \\
+ & Fusion, noise-aware, +noisy & 72.4 & 68.8 & 70.5 & 73.6 & 73.6 & 75.0 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-12-21 01:21:30",
+  "command": "run.py --stage all --dataset us8k",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "device": "cuda:0",
+  "packages": {
+    "torch": "2.5.1+cu121",
+    "torchaudio": "2.5.1+cu121",
+    "laion_clap": "1.1.7",
+    "transformers": "4.44.2",
+    "numpy": "1.26.4",
+    "librosa": "0.10.2.post1",
+    "scikit-learn": "1.5.2",
+    "scipy": "1.14.1",
+    "pandas": "2.2.3",
+    "matplotlib": "3.9.2",
+    "soundfile": "0.14.0",
+    "gradio": null
+  },
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "git_commit": null
+}

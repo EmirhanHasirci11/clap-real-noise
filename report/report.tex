@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage{amsmath,booktabs,tabularx,graphicx,caption,float,xcolor,adjustbox,listings,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\captionsetup{font=small,labelfont=bf}
+\definecolor{ok}{HTML}{1F7A4D}\definecolor{bad}{HTML}{B3261E}
+\graphicspath{{../results/figures/}{figures/}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,rulecolor=\color{gray!50},showstringspaces=false,commentstyle=\color{gray!80!black}}
+\newcommand{\repourl}{https://github.com/EmirhanHasirci11/clap-real-noise}
+\newcommand{\tab}[1]{\begin{adjustbox}{max width=\linewidth}\input{generated/#1.tex}\end{adjustbox}}
+\title{Few-Shot Sound Recognition under Unreliable Audio:\\ Fusing Text and Audio Evidence with CLAP}
+\author{Emirhan Hasırcı\\ MSc in Artificial Intelligence\\ YZM5110 Practical Project\\[2pt] \small Repository: \url{\repourl} (tag \texttt{v1.0})}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+A small sound-alert system should learn a handful of sounds from a few recordings and still work when a kitchen, a street or a metro is audible in the background.
+I build such a system on a frozen audio-text model (LAION-CLAP). It combines two kinds of evidence: the \emph{names} of the sounds, through zero-shot classification, and a few \emph{recordings}, through a small classifier trained on the recordings and noisy copies of them. Classes without recordings fall back to the text.
+I evaluate it on ESC-50 and UrbanSound8K with real background noise from environments that were never used to build the system.
+With 4 and 16 recordings per class it beats the reference (Tip-Adapter with clean recordings) by 1.5 to 3.1 points under real noise, without losing clean accuracy; with one recording it does not.
+Its main strength is stability: when 30\% of the labels are wrong or 30\% of the classes have no recording, the audio-only classifier drops to 50--66\% ($K{=}4$) while the fused system stays at 72--87\%.
+I also proposed to change the text/audio balance for every clip from an estimate of its noise level. A control experiment rejects this idea: shuffling the noise estimates between clips gives the same accuracy, and a finely tuned constant weight is equally good or better.
+\end{abstract}
+
+\section{Problem, intended use and success criteria}
+\paragraph{User and need.} The intended user wants to be alerted to a few sounds in one place, for example a door bell, an alarm or breaking glass at home or in a workshop. A person who is hard of hearing, or someone wearing headphones, is a typical case. The system must work with whatever noise is present.
+\paragraph{What the user has.} The \emph{name} of each sound and only a few recordings (1 to 16) made on site. For some sounds, such as breaking glass, there may be no recording at all. The user cannot train a large model and does not know the future background noise.
+\paragraph{Success criteria.} These were written in the repository README before the full experiments were run.
+\begin{enumerate}\itemsep0pt
+\item Higher accuracy than the reference system under \emph{unseen real} noise, with no loss on clean audio.
+\item Robust behaviour when evidence is unreliable: incomplete recordings, wrong labels, sounds without recordings, misleading names.
+\item Negligible extra cost compared with the CLAP encoder.
+\end{enumerate}
+Section~\ref{sec:conclusion} returns to each criterion.
+
+\section{Closest alternatives and novelty}
+Table~\ref{tab:alt} lists the closest work I found. My own research project~\cite{hasirci2026} reproduced LAION-CLAP on ESC-50 and added noisy copies to a Tip-Adapter cache, using synthetic noise and one dataset.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Closest alternatives, what they do, and what they leave open in my setting.}\label{tab:alt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Work & What it does & What it leaves open here \\\midrule
+LAION-CLAP zero-shot~\cite{wu2023laionclap} & Classifies audio from class names only. & Cannot use the user's recordings; loses accuracy in noise. \\
+Tip-Adapter~\cite{zhang2022tip}, Treff~\cite{liang2023treff} & Add a cache of a few labelled examples to zero-shot scores (images / audio). & Built and tested on clean examples; one fixed balance; no missing or wrong evidence. \\
+PALM~\cite{hanif2024palm} & Learns text-side prompts from 16 clips per class. & Clean audio; noise is named as future work. \\
+Cross-modal adaptation~\cite{lin2023crossmodal} & Uses class names as extra training examples for one linear classifier; also tests image and audio pairs. & Tests image distribution shifts, not noisy audio, wrong labels or classes without examples. \\
+Taylor and Mack~\cite{taylor2025} & Replace text embeddings by averages of a few audio clips. & Drops the text; noise is not tested. \\
+DAS~\cite{vo2026das} & Corrects zero-shot scores under noise using text only. & Does not use the user's recordings. \\
+SpurAudio~\cite{abuayoub2026} & Benchmark showing that few-shot audio methods rely on the background. & A benchmark, not a method; no use of class names. \\
+Noise-adaptive stream weighting~\cite{heckmann2002} & Weights audio against video by estimated noise in speech recognition. & Different task and modalities. It is the origin of the weighting idea I test. \\
+\midrule
+\textbf{This project} & Fuses names and noisy-copy recordings, falls back to text, and tests a per-clip noise-aware weight. & See Section~\ref{sec:conclusion}. \\\bottomrule
+\end{tabularx}\end{table}
+
+\paragraph{Novelty statement.}
+\begin{enumerate}\itemsep0pt
+\item \emph{What is unresolved?} Few-shot audio-text methods are tested with clean audio and complete, correct support data. Noise-robust CLAP work does not use the user's recordings. None of the work in Table~\ref{tab:alt} shows how the two kinds of evidence compensate for each other when one of them fails in a noisy place.
+\item \emph{What do I develop?} A few-shot system that (a) trains a small probe on the recordings and copies of them mixed with real noise, (b) fuses it with zero-shot text scores, (c) falls back to text for classes without recordings, and (d) moves the balance towards audio for clips that sound noisy.
+\item \emph{Why multimodal?} The name covers every class but does not adapt. The recordings adapt but can be few, wrong or missing.
+\item \emph{Which experiment tests it?} Paired comparisons with the reference, with each modality alone and with each component removed, under unseen real noise and five kinds of unreliable input.
+\end{enumerate}
+The individual ingredients (zero-shot scores, linear probes, noise augmentation, score fusion) are known, and noise-adaptive weighting is an old idea in audio-visual speech recognition. I claim their combination and evaluation in this setting, not the ingredients.
+
+\section{Modalities, data, access and ethics}
+\begin{table}[H]\centering\footnotesize
+\caption{Data used by the system.}\label{tab:data}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+& Source & Preparation and representation & Role \\\midrule
+Audio & ESC-50~\cite{piczak2015esc}: 2000 clips of 5\,s, 50 classes, 5 folds. UrbanSound8K~\cite{salamon2014us8k}: 8732 clips up to 4\,s, 10 classes, 10 folds. & 48\,kHz mono; frozen CLAP audio encoder (HTSAT), 512 numbers per clip. & Clip to classify; recordings of each class. \\
+Text & Class names in ``This is a sound of \{name\}.'' & Frozen CLAP text encoder (RoBERTa), 512 numbers per class. & Describes every class, with or without recordings. \\
+Noise (not a modality) & DEMAND~\cite{thiemann2013demand}, about 5 minutes per environment, first channel. & Random excerpts mixed at a chosen signal-to-noise ratio (SNR). & Corrupts test clips; makes noisy copies. \\\bottomrule
+\end{tabularx}\end{table}
+\paragraph{Separation of noise.} Test clips use kitchen, cafeteria, street traffic and metro. Noisy copies use \emph{other} recordings: living room, meeting room, public square and bus. Test noise is never used for training or for choosing a setting.
+\paragraph{Training and deployment inputs.} Both need class names and the same kind of audio. One difference matters: in the experiments the settings are chosen on a labelled validation fold, which a real user would not have (Section~\ref{sec:limits}).
+\paragraph{Access and ethics.} All data are public and are downloaded by the code, not redistributed. ESC-50 and UrbanSound8K are licensed for non-commercial use. An always-on microphone can record private speech, so a real product should process audio on the device, store no audio and tell people nearby. The demo processes audio locally. The system must not be the only safety alarm: it still makes many errors in loud noise.
+
+\section{Architecture, learning method and implementation}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\footnotesize,b/.style={draw,rounded corners=2pt,align=center,minimum height=9mm,inner sep=4pt},f/.style={b,fill=blue!7},l/.style={b,fill=orange!18},>={Latex[length=2mm]}]
+\node[b](n){Class names};\node[f,right=8mm of n](t){CLAP text\\encoder (frozen)};\node[b,right=10mm of t](z){Zero-shot\\text evidence};
+\node[b,below=8mm of n](x){Clip to classify};\node[f,below=8mm of t](a){CLAP audio\\encoder (frozen)};
+\node[l,below=8mm of z](p){Probe\\audio evidence};
+\node[b,below=8mm of x](s){Recordings\\+ noisy copies};\node[l,below=8mm of p](e){Noise\\estimator};
+\node[l,right=12mm of p](w){Weighted\\fusion};\node[b,right=8mm of w](o){Class};
+\draw[->](n)--(t);\draw[->](t)--(z);\draw[->](x)--(a);\draw[->](s.east)-|(a.south);\draw[->](a)--(p);\draw[->](a.north east)--(z.south west);\draw[->](a.south east)--(e.north west);
+\draw[->](z.east)-|(w.north);\draw[->](p)--(w);\draw[->](e.east)-|(w.south);\draw[->](w)--(o);
+\end{tikzpicture}
+\caption{The system. Blue parts are frozen; orange parts are fitted on embeddings. Text and audio meet twice: in CLAP's shared space (zero-shot) and in the fusion of the two scores.}\label{fig:arch}
+\end{figure}
+\paragraph{Text evidence.} The clip is compared with every class sentence in CLAP's shared space. The similarities become probabilities $p_\text{text}$.
+\paragraph{Audio evidence.} A logistic regression (``probe'') is trained on the embeddings of the $K$ recordings per class and one noisy copy of each, with an SNR drawn between 0 and 20\,dB. It gives $p_\text{audio}$. A linear model is used because a larger one would overfit on so few examples.
+\paragraph{Fusion.} The score of a class is
+\[ \text{score} = (1-w)\,\log p_\text{text} + w\,\log p_\text{audio}. \]
+With $w=0$ only the text decides, with $w=1$ only the recordings. The \emph{fixed} variant uses one $w$ for all clips.
+\paragraph{Noise-aware weight (proposed component).} A ridge regression predicts the SNR of a clip from its CLAP embedding. It learns from clean clips and their noisy copies, whose SNR is known, so it needs no class labels. The prediction is scaled to a noisiness $n$ between 0 (clean) and 1 (0\,dB), and
+\[ w = w_\text{clean} + (w_\text{noisy}-w_\text{clean})\, n . \]
+The hypothesis was that noise damages the match between audio and \emph{text} more than the match between audio and noisy \emph{audio} examples, so noisier clips should rely more on audio.
+\paragraph{Classes without recordings.} The probe cannot score them. They receive the text probabilities, scaled by the share of classes without recordings.
+\paragraph{Main decisions.} The encoders are frozen, so every experiment runs on saved embeddings and is repeatable on a CPU. Fusion uses log-probabilities so that one confident ``no'' matters. The core code is in Appendix~\ref{app:code}.
+
+\section{Experimental protocol, baselines and controls}
+\paragraph{Splits.} Official folds are used. One fold is for testing, the next for choosing settings, and recordings come from the rest. With 3 random seeds this gives 15 runs on ESC-50 and 30 on UrbanSound8K, for $K=1$, 4 and 16.
+\paragraph{Choice of settings.} Every method, including the baselines, is tuned on the validation fold: clean clips, plus their noisy copies when the method uses noisy copies.
+\paragraph{Test conditions.} \emph{Corrupted:} real noise from four environments at 20, 10, 5 and 0\,dB, and white noise. \emph{Missing audio:} half of the 100\,ms frames silenced (drop50), or only the first second available (trunc1s). \emph{Missing support:} 30\% of classes without recordings. \emph{Conflicting:} 30\% wrong recording labels, or 30\% of class names swapped.
+\begin{table}[H]\centering\footnotesize\caption{Systems compared and the question each answers.}\label{tab:sys}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule System & Purpose \\\midrule
+Text only: zero-shot & Unimodal evidence: what do names give without recordings? \\
+Audio only: cache, probe & Unimodal evidence: what do recordings give without names? \\
+Reference: Tip-Adapter, clean & Simple established few-shot system that also uses text. \\
+Tip-Adapter, +noisy & Same noisy data in a simpler method. \\
+Fusion, fixed weight & Removes the noise-aware weight. \\
+Fusion, clean / +white & Removes noisy copies, or replaces real noise by white noise. \\
+Shuffled estimate; fine fixed weight & Controls for the noise-aware weight (Section~\ref{sec:control}). \\\bottomrule
+\end{tabularx}\end{table}
+\paragraph{Statistics.} All systems see the same recordings, clips and noise, so differences are paired. I report the mean difference with a 95\% $t$-interval over runs. Runs share data, so the intervals are approximate, and I do not correct for the number of comparisons.
+
+\section{Results, resources and failure analysis}
+\subsection{Main results}
+\begin{table}[H]\centering\caption{Accuracy (\%) on ESC-50. ``Real'' is the mean over four unseen environments and four SNRs; ``0\,dB'' is the loudest level. Best values in bold.}\label{tab:esc}\tab{main_esc50}\end{table}
+\begin{table}[H]\centering\caption{Accuracy (\%) on UrbanSound8K.}\label{tab:us}\tab{main_us8k}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{snr_esc50.png}\\\includegraphics[width=\linewidth]{snr_us8k.png}
+\caption{Accuracy as real background noise gets louder. Error bars: standard deviation over runs.}\label{fig:snr}\end{figure}
+\textbf{Noise.} Zero-shot falls from 92.3 to 75.2\% on ESC-50 and from 77.5 to 64.5\% on UrbanSound8K at 0\,dB.
+\textbf{Against the reference.} The full system is better under real noise with 4 recordings ($+1.7$ and $+1.5$ points) and with 16 ($+2.0$ and $+3.1$). With one recording there is no reliable gain on either dataset, and clean accuracy on UrbanSound8K is 0.8 points lower.
+\textbf{Environments.} The cafeteria is the hardest environment on both datasets.
+
+\subsection{Ablations}
+\begin{table}[H]\centering\caption{Paired differences in points with 95\% intervals. Bold: the interval excludes zero.}\label{tab:abl}\tab{ablation}\end{table}
+\textbf{Second modality.} Adding text to the audio probe is worth 7 to 13 points with one recording and about 0.4 to 1.3 points with four. With 16 it adds nothing measurable: enough correct recordings make the name redundant. In the other direction, recordings add 7 to 8 points to text under real noise at $K=16$.
+\textbf{Noisy copies.} They help under real noise, clearly on ESC-50 and at $K=16$ on UrbanSound8K, but on ESC-50 at $K=16$ they cost 0.5 points on clean audio. Real noise in the copies is better than white noise from $K=4$ on, even though the test environments differ.
+\textbf{Noise-aware weight.} It appears to help by 0.4 to 0.9 points in three of six cases. The next section shows that this is misleading.
+
+\subsection{Does the noise estimate explain the improvement?}\label{sec:control}
+The noise-aware variant differs from the fixed one in two ways: its weight follows the clip's noise, and it can take values between the 0.1 steps of the fixed grid. I added two controls after seeing the main results. One gives the fixed weight a finer grid (0.01). The other keeps the noise-aware weights but gives each clip the noise estimate of a random other clip.
+\begin{table}[H]\centering\caption{Control experiment, accuracy (\%) under real noise. ``Best fixed (on test)'' picks one weight per condition using test labels and is only an upper bound.}\label{tab:ctrl}\tab{control}\end{table}
+Shuffling changes nothing: all six differences are at most 0.06 points and their intervals contain zero. A finely tuned constant weight is as good or better, by up to 0.8 points. \textbf{The noise estimate therefore does not explain the improvement; the finer choice of weight does.} The hypothesis is rejected for this system.
+
+Three observations suggest why. First, there was little to gain: even the best fixed weight per condition, chosen on the test labels, is only 0.1 to 0.6 points above the finely tuned one. Second, the validation fold chose almost the same weight for clean and noisy input (on average 0.93 and 0.95 on ESC-50, 0.97 and 0.94 on UrbanSound8K, at $K=4$). Third, the probe is trained with noisy copies, so it already handles noise before fusion. The estimator itself also transfers imperfectly (Figure~\ref{fig:est}): it follows the noise level in every real environment, but it rates 0\,dB cafeteria noise near 0.8 and 0\,dB white noise below 0.4.
+\begin{figure}[H]\centering\includegraphics[width=.49\linewidth]{estimator_esc50.png}\includegraphics[width=.49\linewidth]{estimator_us8k.png}
+\caption{Estimated noisiness on test conditions the estimator never saw.}\label{fig:est}\end{figure}
+
+\subsection{Missing, corrupted and conflicting inputs}\label{sec:stress}
+\begin{table}[H]\centering\caption{Accuracy (\%) under real noise when 30\% of the support labels, classes or names are also unreliable.}\label{tab:stress}\tab{stress}\end{table}
+Each modality alone fails in its own way. With $K=4$, wrong labels reduce the audio probe from 88.6 to 66.1\% on ESC-50 and from 72.5 to 49.7\% on UrbanSound8K, and missing classes hurt it similarly. Swapped names reduce text only from 83.5 to 59.0\% and from 71.0 to 50.1\%. The fused system never falls below 71.9\% in this table and is always close to the better modality. This is the clearest benefit of using two modalities.
+
+Fusion is not special in this respect. Tip-Adapter also combines both modalities and is similarly stable; with $K=4$ and missing classes it is slightly better. When names are swapped, fusion mostly ignores the text, because validation showed that the text was unreliable. That needs labelled validation data.
+\begin{table}[H]\centering\caption{Accuracy (\%) with white noise and incomplete recordings.}\label{tab:miss}\tab{audio_missing}\end{table}
+Incomplete audio is not solved. With only the first second, ESC-50 accuracy at $K=4$ falls from 96.0 to 79.7\%, slightly below the reference. White noise, which is not in the noisy copies, is also a weakness on UrbanSound8K, where Tip-Adapter is 1 to 2 points better. The gains hold for the kind of noise the copies represent, not for every corruption.
+
+\subsection{Quality and resources}
+\begin{table}[H]\centering\caption{Cost on top of CLAP: time to fit and tune (s, one run) and stored values (kB at 4 bytes per value).}\label{tab:res}\tab{resources}\end{table}
+The encoder (158 million parameters, text encoder included) dominates. On an RTX 3080 it needs 29.7\,ms per clip one at a time, 8.3\,ms in batches of 32, and 653\,MB of GPU memory. On the CPU (10 threads) it needs 125\,ms. Scoring takes less than 0.01\,ms per clip. Unlike a cache, the probe does not grow with $K$: 200\,kB against 3300\,kB for Tip-Adapter with noisy copies at $K=16$ on ESC-50.
+
+\subsection{Failure analysis}
+\textbf{Which sounds fail?} At 0\,dB ($K=4$, seed 0) the hardest ESC-50 classes are wind (36\%), airplane (38\%) and thunderstorm (49\%); on UrbanSound8K they are air conditioner (44\%) and drilling (46\%). They are continuous, noise-like sounds. Wind becomes train, airplane becomes helicopter, and air conditioner and engine idling are confused in both directions. On UrbanSound8K 61\% of the errors go to three classes: engine idling, street music and air conditioner. Background noise from traffic or metro resembles exactly these classes.
+
+\textbf{Which modality was right?} At 0\,dB on ESC-50 only the text is right for 5.0\% of clips and only the audio for 10.7\%. When exactly one is right, the full system follows it in 73\% of cases (66\% on UrbanSound8K). Always choosing the right one would give 85.9\% instead of 81.9\%, and 77.2\% instead of 70.0\%. Both modalities are wrong for 14\% and 23\% of clips, which no fusion of these two scores is likely to fix.
+
+\section{Demonstration}\label{sec:demo}
+\texttt{python demo/app.py} opens a local page. The user picks a clip, adds noise or cuts it, and sees each modality, the reference and the full system side by side. A second tab accepts the user's own recordings and names (Section~\ref{sec:own}).
+\begin{table}[H]\centering\caption{Four demo cases on ESC-50 test clips ($K=4$, seed 0). Green is correct, red is wrong. The demo gives the same predictions as the saved experiments.}\label{tab:ex}\tab{examples}\end{table}
+\textbf{Door knock:} a typical clean clip; every system is right.
+\textbf{Rooster:} half of the recording is missing. The text says crow, the recordings correct it.
+\textbf{Drinking:} the recording stops after one second. The recordings and the reference say snoring; the name corrects them (Figure~\ref{fig:ok}). The estimated noisiness is close to zero here, so this shows the value of the text, not of the noise estimate.
+\textbf{Airplane:} also cut after one second. Both modalities are wrong, so fusion cannot help (Figure~\ref{fig:fail}).
+
+I selected these clips to show the role of each modality. They are not evidence of average performance: over all ESC-50 clips cut after one second, the full system is slightly \emph{below} the reference at $K=4$ (Table~\ref{tab:miss}).
+
+\paragraph{Recordings.} \texttt{demo/demo\_recording.mp4} (42\,s) shows the first three cases: a typical clip and two incomplete recordings that the system handles. It is the fallback for a live demo. \texttt{demo/demo\_own\_sounds.mp4} (95\,s) shows tests 1 to 4 of Section~\ref{sec:own}; the file-selection windows were cut out. The videos contain only successful cases. The failures (the airplane clip and own-recording test 5) are shown in Figures~\ref{fig:fail} and~\ref{fig:own}.
+
+\IfFileExists{figures/demo_ok.png}{\begin{figure}[H]\centering\includegraphics[width=.85\linewidth]{demo_ok.png}\caption{Demo, drinking clip cut after 1\,s: the recordings alone and the reference fail, the full system is right.}\label{fig:ok}\end{figure}}{}
+\IfFileExists{figures/demo_fail.png}{\begin{figure}[H]\centering\includegraphics[width=.85\linewidth]{demo_fail.png}\caption{Demo, airplane clip cut after 1\,s: every system answers ``vacuum cleaner''.}\label{fig:fail}\end{figure}}{}
+
+\subsection{Own recordings}\label{sec:own}
+This test follows the intended use. I recorded two sounds with my own microphone, hand claps and knocks on a table, five takes each. Three takes of each sound were given to the demo as examples and two were kept for testing. No CLAP training, validation data or tuning was involved: the demo uses fixed settings.
+\begin{table}[H]\centering\footnotesize\caption{Own recordings. The number is the probability of the chosen class. In test 5 the clap examples were deliberately given the wrong name ``dog bark'', so ``dog bark'' is the correct answer.}\label{tab:own}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lllllll@{}}\toprule
+Test & Sound & Noise & Text only & Audio only & Reference & Full system \\\midrule
+1 & clap 4 & none & \textcolor{ok}{clapping, 100\%} & \textcolor{ok}{clapping, 95\%} & \textcolor{ok}{clapping, 100\%} & \textcolor{ok}{clapping, 100\%} \\
+2 & knock 4 & none & \textcolor{ok}{knocking, 100\%} & \textcolor{ok}{knocking, 96\%} & \textcolor{ok}{knocking, 100\%} & \textcolor{ok}{knocking, 100\%} \\
+3 & clap 5 & traffic, 0\,dB & \textcolor{ok}{clapping, 100\%} & \textcolor{ok}{clapping, 79\%} & \textcolor{ok}{clapping, 100\%} & \textcolor{ok}{clapping, 99\%} \\
+4 & knock 5 & traffic, 0\,dB & \textcolor{ok}{knocking, 100\%} & \textcolor{ok}{knocking, 83\%} & \textcolor{ok}{knocking, 100\%} & \textcolor{ok}{knocking, 99\%} \\
+5 & clap 4, wrong name & traffic, 0\,dB & \textcolor{bad}{knocking, 100\%} & \textcolor{ok}{dog bark, 74\%} & \textcolor{bad}{knocking, 100\%} & \textcolor{bad}{knocking, 100\%} \\\bottomrule
+\end{tabular}\end{adjustbox}\end{table}
+With correct names every system is right, also in loud traffic noise. With a wrong name the fused system \emph{fails}, although the recordings alone give the right answer (Figure~\ref{fig:own}). The text had a weight of only 0.18, but it was almost certain, while the probe was at 74\%; in a sum of log-probabilities the certain source wins. In Section~\ref{sec:stress} the system survived wrong names because labelled validation data told it to ignore the text. A real user has no such data, so \textbf{robustness to wrong names does not carry over to this use}. Limiting how certain the text may be is a possible remedy that I did not test.
+
+This is an illustration, not a measurement: there are two easy classes and five tests. The two recordings also differ in background (the pauses are silent for the claps, with a faint hum for the knocks), which may help to separate them.
+\begin{figure}[H]\centering\includegraphics[width=.8\linewidth]{demo_own.png}\caption{Own recordings, test 5: the wrong name ``dog bark'' misleads the full system; the audio-only probe is right.}\label{fig:own}\end{figure}
+
+\section{Limitations and conclusions}\label{sec:limits}\label{sec:conclusion}
+\paragraph{Limitations.}
+\begin{itemize}\itemsep0pt
+\item \emph{Validation data.} Settings are chosen on a labelled validation fold (400 clips on ESC-50, about 870 on UrbanSound8K), and the noise estimator uses unlabelled clips from the support folds. A user with 4 recordings has neither. The accuracies are therefore optimistic for real use. The own-sounds demo uses fixed settings; Section~\ref{sec:own} shows that they fail when a name is wrong.
+\item \emph{Mixed noise.} The noise is real but added digitally. Echo, distance and microphone differences are not covered. Test and copy environments differ but come from one collection.
+\item \emph{Known sounds only.} Every clip belongs to one of the classes. An alert system must also reject unknown sounds, which was not tested.
+\item \emph{Possible overlap.} CLAP's training data, ESC-50 and UrbanSound8K all contain Freesound audio. I could not check for overlap, so absolute zero-shot accuracy may be too high. Comparisons between systems use the same embeddings.
+\item \emph{Late controls.} The controls in Section~\ref{sec:control} were designed after the main results. The finely tuned fixed weight is therefore a finding to confirm, not a pre-planned method.
+\item \emph{Not compared.} PALM, Treff and DAS were not re-implemented.
+\end{itemize}
+\paragraph{Success criteria.}
+\begin{enumerate}\itemsep0pt
+\item \emph{Better under unseen real noise without clean loss:} met for $K=4$ and $K=16$ on both datasets, not met for $K=1$.
+\item \emph{Robust to unreliable evidence:} met for wrong labels and missing classes compared with a single modality; met for wrong names only when validation data are available; not met for incomplete recordings.
+\item \emph{Negligible cost:} met.
+\end{enumerate}
+\paragraph{Conclusions.} Names and recordings complement each other: names matter most when recordings are few, wrong or missing, and recordings matter most when they are plentiful or when names mislead. Noisy copies made from other real environments help from about four recordings per class. The proposed noise-aware weight does not work as intended, and a well-tuned constant weight is the better design. I would build the next version with that constant weight, choose it without a validation fold, limit the influence of a confident but wrong name, and add rejection of unknown sounds.
+
+\bibliographystyle{plainnat}\bibliography{refs}
+\appendix
+\section{Reproducibility}
+\paragraph{Commands.}\leavevmode
+\begin{lstlisting}[language=bash]
+pip install torch==2.5.1 torchvision==0.20.1 torchaudio==2.5.1 \
+    --index-url https://download.pytorch.org/whl/cu121
+pip install -r requirements.txt
+python -m tests.test_synthetic                      # small example: whole pipeline on fake data, CPU, no downloads
+python run.py --stage eval report --dataset esc50   # ESC-50 tables from saved embeddings, CPU
+python run.py --stage all                           # full evaluation (GPU, about 8 GB of downloads)
+python -m src.controls                              # control experiment (needs both embedding sets)
+python -m report.make_tables                        # LaTeX tables of this report
+python demo/app.py                                  # demo (pip install -r requirements-demo.txt)
+\end{lstlisting}
+\paragraph{Environment.} Main experiments: Windows, Python 3.11.9, PyTorch 2.5.1 (CUDA 12.1), laion\_clap 1.1.7, transformers 4.44.2, NumPy 1.26.4, scikit-learn 1.5.2, RTX 3080 (\texttt{results/environment.json}). The control experiment ran on Linux from the saved embeddings with a newer scikit-learn; shared systems differ from the main run by at most 0.1 points in the averages.
+\paragraph{Seeds and settings.} All settings are in \texttt{configs/default.yaml}. Support seeds are 0, 1 and 2. Noise is a fixed function of dataset, clip and condition.
+\paragraph{External dependencies.} The CLAP checkpoint \texttt{630k-audioset-best} comes from Hugging Face (SHA-256 starts with \texttt{8053c977}), the datasets from GitHub and Zenodo. If they disappear, the ESC-50 tables can still be reproduced from the embeddings in the repository. The UrbanSound8K embeddings (about 200\,MB) are not in the repository and must be recomputed; its per-run results are saved.
+\section{Core code}\label{app:code}
+From \texttt{src/methods.py}: back-off, fusion, noise estimator and weight.
+\lstinputlisting[linerange={44-55,72-76,89-111}]{../src/methods.py}
+\section{AI-use disclosure}
+I chose the problem and the direction of the project, wrote the related work and the text of this report, and built the demo. I ran the main experiments on my own computer. Claude (Anthropic) was used to design and write the experiment and table code, to run the control experiment in Section~\ref{sec:control} from my saved embeddings, and to review my draft—flagging areas that needed revision and helping refine the English translation of certain sentences. I am responsible for all claims and citations in this report.
+\end{document}

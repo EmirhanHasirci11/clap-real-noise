@@ -1,0 +1,15 @@
+\begin{tabular}{@{}l*{4}{rr}@{}}
+\toprule
+& \multicolumn{4}{c}{ESC-50} & \multicolumn{4}{c}{UrbanSound8K} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+& \multicolumn{2}{c}{$K=4$} & \multicolumn{2}{c}{$K=16$} & \multicolumn{2}{c}{$K=4$} & \multicolumn{2}{c}{$K=16$} \\
+System & s & kB & s & kB & s & kB & s & kB\\
+\midrule
+Text only: zero-shot & 0.00 & 100 & 0.00 & 100 & 0.00 & 20 & 0.00 & 20 \\
+Reference: Tip-Adapter, clean & 0.01 & 500 & 0.02 & 1700 & 0.01 & 100 & 0.01 & 340 \\
+Audio only: probe, +noisy & 0.52 & 100 & 0.81 & 100 & 0.08 & 20 & 0.13 & 20 \\
+Tip-Adapter, +noisy & 0.02 & 900 & 0.05 & 3300 & 0.01 & 180 & 0.03 & 660 \\
+Fusion, fixed weight, +noisy & 0.52 & 200 & 0.81 & 200 & 0.08 & 40 & 0.13 & 40 \\
+Fusion, noise-aware, +noisy & 0.57 & 202 & 0.86 & 202 & 0.18 & 42 & 0.25 & 42 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,19 @@
+{
+  "device": "cuda:0",
+  "n_clips": 50,
+  "batch_size": 32,
+  "parameters_M": 158.334169,
+  "cuda": {
+    "latency_bs1_ms_median": 29.721699997026008,
+    "latency_bs1_ms_p90": 33.26478999661049,
+    "peak_mem_bs1_MB": 653.38427734375,
+    "per_clip_ms_batched": 8.264715999830514,
+    "peak_mem_bs32_MB": 1659.72802734375,
+    "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "cpu": {
+    "latency_bs1_ms_median": 125.23890000011306,
+    "latency_bs1_ms_p90": 169.8125300055835,
+    "threads": 10
+  }
+}

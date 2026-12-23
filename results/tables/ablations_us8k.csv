@@ -1,0 +1,73 @@
+method,vs,k,group,diff,ci_low,ci_high,better,worse,n,meaning
+naf-real,tip-clean,1,clean,-0.8358782804952568,-1.6253266189013331,-0.0464299420891805,10,17,30,proposed system vs reference system
+naf-real,tip-clean,1,real,-0.18859340437793057,-0.7456305443488426,0.3684437355929814,13,17,30,proposed system vs reference system
+naf-real,tip-clean,1,real_0dB,0.04981618618106509,-0.5321840179692645,0.6318163903313947,13,16,30,proposed system vs reference system
+naf-real,zero-shot,1,clean,0.5899713947487996,-0.22683398271201083,1.4067767722096098,14,8,30,adding K audio examples to the text classifier
+naf-real,zero-shot,1,real,1.2785172775920515,0.6153946256045913,1.9416399295795115,20,5,30,adding K audio examples to the text classifier
+naf-real,zero-shot,1,real_0dB,1.4278175394854202,0.7305198365496165,2.125115242421224,19,4,30,adding K audio examples to the text classifier
+ens-real,lp-real,1,clean,13.932812004475702,11.45146588174129,16.414158127210115,29,1,30,adding the text modality to the audio probe
+ens-real,lp-real,1,real,12.755036245921223,10.323403443993113,15.186669047849334,29,1,30,adding the text modality to the audio probe
+ens-real,lp-real,1,real_0dB,12.154122188738487,9.781800161676736,14.526444215800238,29,1,30,adding the text modality to the audio probe
+ens-real,knn-real,1,clean,15.70485416727438,13.170917567286473,18.238790767262287,30,0,30,"adding the text modality, vs audio-only cache"
+ens-real,knn-real,1,real,15.558026535521657,13.024176566832404,18.09187650421091,29,1,30,"adding the text modality, vs audio-only cache"
+ens-real,knn-real,1,real_0dB,15.381523245991295,12.941591381185802,17.821455110796787,30,0,30,"adding the text modality, vs audio-only cache"
+naf-real,ens-real,1,clean,-0.23045446586923835,-0.7241504347515644,0.26324150301308774,9,8,30,noise-aware weight vs fixed weight (proposed component)
+naf-real,ens-real,1,real,0.21613765530574797,-0.01995302021473333,0.45222833082622926,14,7,30,noise-aware weight vs fixed weight (proposed component)
+naf-real,ens-real,1,real_0dB,0.2521387222837454,0.019032327774948482,0.48524511679254234,15,5,30,noise-aware weight vs fixed weight (proposed component)
+ens-real,ens-clean,1,clean,-0.14113577099878824,-0.6982548085245661,0.4159832665269896,12,12,30,noisy support copies (real) vs none
+ens-real,ens-clean,1,real,0.0018866548751499104,-0.5407769224203981,0.544550232170698,14,14,30,noisy support copies (real) vs none
+ens-real,ens-clean,1,real_0dB,0.19122598312986316,-0.3827947844301781,0.7652467506899044,13,14,30,noisy support copies (real) vs none
+naf-real,naf-white,1,clean,0.7664787265749652,0.060247547176597416,1.4727099059733328,16,6,30,real-noise copies vs white-noise copies
+naf-real,naf-white,1,real,1.299943995214901,0.4741519092173593,2.125736081212443,21,6,30,real-noise copies vs white-noise copies
+naf-real,naf-white,1,real_0dB,1.3052922231899622,0.38337167961355434,2.22721276676637,19,7,30,real-noise copies vs white-noise copies
+naf-real,tip-real,1,clean,-0.6336186812539211,-1.5426564896013661,0.275419127093524,14,14,30,probe fusion vs Tip-Adapter cache on the same data
+naf-real,tip-real,1,real,-0.3375369825066798,-0.9472556695217549,0.27218170450839524,14,16,30,probe fusion vs Tip-Adapter cache on the same data
+naf-real,tip-real,1,real_0dB,-0.43499504180069076,-1.0343120936318397,0.16432201003045815,11,19,30,probe fusion vs Tip-Adapter cache on the same data
+naf-real,tip-clean,4,clean,0.8001228302910784,-0.1777774702732482,1.778023130855405,16,13,30,proposed system vs reference system
+naf-real,tip-clean,4,real,1.5336769373940886,0.6082482919986758,2.459105582789501,24,6,30,proposed system vs reference system
+naf-real,tip-clean,4,real_0dB,2.0574846881797924,1.01252199329086,3.102447383068725,25,5,30,proposed system vs reference system
+naf-real,zero-shot,4,clean,2.805973750559896,1.4046502736628996,4.207297227456892,25,5,30,adding K audio examples to the text classifier
+naf-real,zero-shot,4,real,3.6283431387191785,2.3297265900156487,4.926959687422708,27,3,30,adding K audio examples to the text classifier
+naf-real,zero-shot,4,real_0dB,3.9370650188879637,2.81192719479024,5.062202842985688,28,2,30,adding K audio examples to the text classifier
+ens-real,lp-real,4,clean,1.1221611021389502,0.07065095099797558,2.1736712532799247,12,4,30,adding the text modality to the audio probe
+ens-real,lp-real,4,real,1.27590847035115,0.10172135007024363,2.4500955906320563,13,3,30,adding the text modality to the audio probe
+ens-real,lp-real,4,real_0dB,1.604833066997472,0.324213099417036,2.8854530345779077,13,3,30,adding the text modality to the audio probe
+ens-real,knn-real,4,clean,4.44866500623573,2.9371372132187994,5.9601927992526615,24,6,30,"adding the text modality, vs audio-only cache"
+ens-real,knn-real,4,real,4.445325464668002,2.97457309536321,5.916077833972794,27,3,30,"adding the text modality, vs audio-only cache"
+ens-real,knn-real,4,real_0dB,4.835189153454697,3.2150784266139785,6.455299880295415,26,4,30,"adding the text modality, vs audio-only cache"
+naf-real,ens-real,4,clean,0.35108350487497975,-0.2259683972497657,0.9281354069997252,12,5,30,noise-aware weight vs fixed weight (proposed component)
+naf-real,ens-real,4,real,0.8510323655818368,0.2766060065599466,1.4254587246037271,16,2,30,noise-aware weight vs fixed weight (proposed component)
+naf-real,ens-real,4,real_0dB,0.994451879028041,0.38544968284329406,1.603454075212788,15,2,30,noise-aware weight vs fixed weight (proposed component)
+ens-real,ens-clean,4,clean,-0.32506151182460885,-1.3588083441434335,0.7086853204942157,14,16,30,noisy support copies (real) vs none
+ens-real,ens-clean,4,real,0.960489255098056,-0.10973509345428856,2.0307136036504008,23,7,30,noisy support copies (real) vs none
+ens-real,ens-clean,4,real_0dB,2.144819748311932,0.8435700548975216,3.446069441726342,23,7,30,noisy support copies (real) vs none
+naf-real,naf-white,4,clean,0.6896158103874583,-0.21683746814162808,1.5960690889165448,20,9,30,real-noise copies vs white-noise copies
+naf-real,naf-white,4,real,1.3494375274252173,0.557764704136294,2.1411103507141407,25,5,30,real-noise copies vs white-noise copies
+naf-real,naf-white,4,real_0dB,1.5580640875686833,0.7937372066730362,2.3223909684643305,26,4,30,real-noise copies vs white-noise copies
+naf-real,tip-real,4,clean,0.603628744019601,-0.38025125651406944,1.5875087445532714,19,11,30,probe fusion vs Tip-Adapter cache on the same data
+naf-real,tip-real,4,real,0.7891009641864869,-0.13594630956952158,1.7141482379424953,19,11,30,probe fusion vs Tip-Adapter cache on the same data
+naf-real,tip-real,4,real_0dB,0.5467130546411784,-0.4188199662830959,1.5122460755654528,19,11,30,probe fusion vs Tip-Adapter cache on the same data
+naf-real,tip-clean,16,clean,1.9136543164859887,0.897262252155725,2.9300463808162522,25,5,30,proposed system vs reference system
+naf-real,tip-clean,16,real,3.1094985174618603,2.5431975604323886,3.675799474491332,29,1,30,proposed system vs reference system
+naf-real,tip-clean,16,real_0dB,4.113670499681393,3.5423676728027553,4.684973326560031,29,1,30,proposed system vs reference system
+naf-real,zero-shot,16,clean,7.006333937383648,5.812068772058447,8.200599102708848,29,1,30,adding K audio examples to the text classifier
+naf-real,zero-shot,16,real,7.99001335503908,7.130016737330547,8.850009972747612,30,0,30,adding K audio examples to the text classifier
+naf-real,zero-shot,16,real_0dB,8.778437404067882,7.8922476150850835,9.664627193050679,30,0,30,adding K audio examples to the text classifier
+ens-real,lp-real,16,clean,-0.1343719387837036,-0.6669170645655427,0.39817318699813553,3,2,30,adding the text modality to the audio probe
+ens-real,lp-real,16,real,-0.28274371463709635,-0.7403314784394355,0.17484404916524282,2,3,30,adding the text modality to the audio probe
+ens-real,lp-real,16,real_0dB,-0.32167130365659724,-0.7484830668452827,0.10514045953208812,1,4,30,adding the text modality to the audio probe
+ens-real,knn-real,16,clean,1.7741821565521538,0.7750577244998873,2.77330658860442,24,6,30,"adding the text modality, vs audio-only cache"
+ens-real,knn-real,16,real,1.9229303162757654,1.3451932953988703,2.5006673371526604,27,3,30,"adding the text modality, vs audio-only cache"
+ens-real,knn-real,16,real_0dB,2.1906238514734517,1.6501771089337707,2.731070594013133,28,2,30,"adding the text modality, vs audio-only cache"
+naf-real,ens-real,16,clean,0.2903076870344416,-0.00032527262832326986,0.5809406466972065,7,2,30,noise-aware weight vs fixed weight (proposed component)
+naf-real,ens-real,16,real,0.4583821004984429,0.15489534395213056,0.7618688570447553,9,0,30,noise-aware weight vs fixed weight (proposed component)
+naf-real,ens-real,16,real_0dB,0.4958496129155516,0.12749180076369399,0.8642074250674092,8,1,30,noise-aware weight vs fixed weight (proposed component)
+ens-real,ens-clean,16,clean,-0.359678284833492,-0.9484621517985832,0.2291055821315991,12,16,30,noisy support copies (real) vs none
+ens-real,ens-clean,16,real,1.4588197478401408,1.00534774778322,1.9122917478970616,27,3,30,noisy support copies (real) vs none
+ens-real,ens-clean,16,real_0dB,2.9512803806038495,2.3572471808587068,3.545313580348992,30,0,30,noisy support copies (real) vs none
+naf-real,naf-white,16,clean,0.8612607723709904,0.23678148351557815,1.4857400612264027,21,9,30,real-noise copies vs white-noise copies
+naf-real,naf-white,16,real,1.4030528931522335,0.8671141995134877,1.9389915867909793,26,4,30,real-noise copies vs white-noise copies
+naf-real,naf-white,16,real_0dB,1.990518651767035,1.3844214460447168,2.596615857489353,28,2,30,real-noise copies vs white-noise copies
+naf-real,tip-real,16,clean,2.025393338166165,1.1579880508857947,2.8927986254465354,25,5,30,probe fusion vs Tip-Adapter cache on the same data
+naf-real,tip-real,16,real,2.1970776702079458,1.6367112885226618,2.7574440518932297,28,2,30,probe fusion vs Tip-Adapter cache on the same data
+naf-real,tip-real,16,real_0dB,2.3377929377276043,1.7260141346801583,2.9495717407750504,29,1,30,probe fusion vs Tip-Adapter cache on the same data

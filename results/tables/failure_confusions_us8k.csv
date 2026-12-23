@@ -1,0 +1,90 @@
+true,predicted,count
+air conditioner,engine idling,955
+engine idling,air conditioner,693
+jackhammer,engine idling,637
+air conditioner,street music,599
+drilling,jackhammer,515
+drilling,engine idling,442
+drilling,air conditioner,395
+street music,children playing,340
+air conditioner,children playing,331
+drilling,street music,318
+jackhammer,air conditioner,313
+engine idling,street music,259
+engine idling,jackhammer,238
+dog bark,street music,230
+dog bark,children playing,225
+children playing,street music,224
+drilling,children playing,220
+car horn,street music,206
+siren,street music,185
+engine idling,children playing,182
+drilling,car horn,145
+siren,children playing,142
+jackhammer,drilling,132
+car horn,air conditioner,123
+jackhammer,street music,111
+street music,car horn,108
+engine idling,car horn,99
+siren,air conditioner,97
+air conditioner,siren,95
+dog bark,air conditioner,90
+air conditioner,dog bark,87
+car horn,siren,84
+siren,car horn,82
+street music,air conditioner,81
+street music,engine idling,75
+drilling,dog bark,74
+air conditioner,drilling,66
+air conditioner,car horn,64
+jackhammer,children playing,64
+gun shot,children playing,62
+gun shot,air conditioner,55
+dog bark,car horn,47
+gun shot,engine idling,47
+children playing,air conditioner,47
+dog bark,siren,46
+car horn,jackhammer,43
+street music,siren,39
+car horn,engine idling,39
+drilling,siren,39
+dog bark,engine idling,36
+gun shot,street music,35
+siren,engine idling,34
+street music,jackhammer,34
+children playing,siren,34
+air conditioner,jackhammer,33
+children playing,engine idling,33
+jackhammer,car horn,33
+car horn,children playing,33
+car horn,drilling,31
+drilling,gun shot,31
+gun shot,jackhammer,30
+engine idling,siren,30
+children playing,car horn,28
+car horn,dog bark,24
+engine idling,drilling,24
+gun shot,dog bark,18
+siren,dog bark,16
+air conditioner,gun shot,16
+dog bark,gun shot,15
+children playing,dog bark,13
+engine idling,dog bark,13
+gun shot,drilling,11
+street music,dog bark,10
+dog bark,drilling,9
+car horn,gun shot,8
+children playing,gun shot,8
+engine idling,gun shot,7
+street music,drilling,6
+siren,gun shot,6
+siren,drilling,5
+children playing,jackhammer,4
+gun shot,car horn,4
+jackhammer,gun shot,4
+jackhammer,siren,3
+children playing,drilling,2
+siren,jackhammer,2
+street music,gun shot,2
+jackhammer,dog bark,2
+dog bark,jackhammer,1

@@ -1,0 +1,141 @@
+seed: 0
+data_dir: data
+results_dir: results
+checkpoint_dir: ../clap-noise-robustness/checkpoints
+research_embeddings_dir: ../clap-noise-robustness/results/embeddings
+checkpoint_url: https://huggingface.co/lukewys/laion_clap/resolve/main/{name}.pt
+main_checkpoint: 630k-audioset-best
+template: This is a sound of {}.
+sample_rate: 48000
+datasets:
+  esc50:
+    url: https://github.com/karolpiczak/ESC-50/archive/master.zip
+    data_dir: ../clap-noise-robustness/data
+    clip_seconds: 5
+    folds:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+  us8k:
+    url: https://zenodo.org/record/1203745/files/UrbanSound8K.tar.gz?download=1
+    md5: 9aa69802bbf37fb986f71ec1483a196e
+    clip_seconds: 4
+    folds:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+demand:
+  url: https://zenodo.org/records/1227121/files/{env}_48k.zip?download=1
+  channel: 1
+  test_envs:
+  - DKITCHEN
+  - PCAFETER
+  - STRAFFIC
+  - TMETRO
+  aug_envs:
+  - DLIVING
+  - OMEETING
+  - SPSQUARE
+  - TBUS
+noise:
+  test_snrs_db:
+  - 20
+  - 10
+  - 5
+  - 0
+  white_test: true
+  missing_test:
+  - drop50
+  - trunc1s
+  aug_snr_range_db:
+  - 0
+  - 20
+fewshot:
+  shots:
+  - 1
+  - 4
+  - 16
+  seeds:
+  - 0
+  - 1
+  - 2
+  zs_logit_scale: 100
+  tip_alpha:
+  - 0.25
+  - 0.5
+  - 1.0
+  - 2.0
+  - 4.0
+  - 8.0
+  - 16.0
+  - 32.0
+  - 64.0
+  - 128.0
+  tip_beta:
+  - 0.25
+  - 0.5
+  - 1.0
+  - 3.0
+  - 5.5
+  - 7.0
+  - 10.0
+  lp_C:
+  - 0.01
+  - 0.1
+  - 1.0
+  - 10.0
+  - 100.0
+  fusion_weight:
+  - 0.0
+  - 0.1
+  - 0.2
+  - 0.3
+  - 0.4
+  - 0.5
+  - 0.6
+  - 0.7
+  - 0.8
+  - 0.9
+  - 1.0
+  noise_estimator_alpha: 1.0
+  variants:
+  - clean
+  - white
+  - real
+  save_predictions_k: 4
+stress:
+  shots:
+  - 4
+  - 16
+  seeds:
+  - 0
+  - 1
+  - 2
+  variant: real
+  label_noise: 0.3
+  missing_classes: 0.3
+  wrong_prompts: 0.3
+resources:
+  measure: true
+  latency_clips: 50
+  cpu_latency_clips: 10
+embed:
+  batch_size: 32
+demo:
+  k: 4
+  test_fold: 1
+  own_alpha: 4.0
+  own_beta: 5.5
+  own_C: 10.0
+  own_w_clean: 0.7
+  own_w_noisy: 0.9
+  own_copies: 3

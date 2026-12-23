@@ -1,0 +1,15 @@
+\begin{tabular}{@{}l*{3}{ccc}@{}}
+\toprule
+& \multicolumn{3}{c}{$K=1$} & \multicolumn{3}{c}{$K=4$} & \multicolumn{3}{c}{$K=16$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+System & clean & real & 0\,dB & clean & real & 0\,dB & clean & real & 0\,dB\\
+\midrule
+Text only: zero-shot & 92.3 & 83.5 & 75.2 & 92.3 & 83.5 & 75.2 & 92.3 & 83.5 & 75.2 \\
+Reference: Tip-Adapter, clean & 94.2 & 85.8 & 77.4 & 95.3 & 87.7 & 79.7 & 96.1 & 88.5 & 80.5 \\
+Audio only: cache, +noisy & 86.7 & 76.4 & 66.7 & 94.6 & 87.2 & 79.0 & 96.3 & 89.5 & 82.0 \\
+Audio only: probe, +noisy & 88.2 & 78.8 & 69.7 & 95.4 & 88.6 & 81.0 & 96.7 & 90.4 & \textbf{83.4} \\
+Tip-Adapter, +noisy & \textbf{94.5} & \textbf{86.6} & 78.4 & 95.4 & 88.7 & 81.1 & 96.4 & 89.8 & 82.6 \\
+Fusion, fixed weight, +noisy & 93.9 & 86.1 & 78.2 & 95.9 & 89.1 & 81.7 & 96.7 & \textbf{90.5} & \textbf{83.3} \\
+Fusion, noise-aware, +noisy & 94.0 & 86.4 & \textbf{78.5} & \textbf{96.0} & \textbf{89.5} & \textbf{82.1} & \textbf{96.8} & 90.5 & \textbf{83.4} \\
+\bottomrule
+\end{tabular}

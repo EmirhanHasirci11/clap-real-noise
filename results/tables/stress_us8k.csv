@@ -1,0 +1,13 @@
+K,method,no stress,30% wrong support labels (conflicting),30% of classes without examples (missing),30% of prompts name another class (conflicting)
+4,Zero-shot (text only),71.0 ± 3.5,71.0 ± 3.5,71.0 ± 3.5,50.1 ± 5.5
+4,"Tip-Adapter, clean (reference)",73.1 ± 3.6,72.1 ± 3.0,72.1 ± 3.3,68.5 ± 3.8
+4,"Audio probe, +real",72.5 ± 3.7,49.7 ± 8.5,54.2 ± 5.5,72.5 ± 3.7
+4,"Tip-Adapter, +real",73.8 ± 3.5,72.5 ± 2.9,72.3 ± 3.3,70.2 ± 3.4
+4,"Fixed fusion, +real",73.8 ± 3.4,73.0 ± 2.8,71.8 ± 3.9,72.5 ± 3.7
+4,"Noise-aware fusion, +real (proposed)",74.6 ± 3.7,73.1 ± 2.8,71.9 ± 3.8,72.6 ± 3.7
+16,Zero-shot (text only),71.0 ± 3.5,71.0 ± 3.5,71.0 ± 3.5,52.1 ± 5.6
+16,"Tip-Adapter, clean (reference)",75.9 ± 3.2,73.9 ± 3.5,72.1 ± 3.3,74.6 ± 3.0
+16,"Audio probe, +real",78.8 ± 2.6,72.1 ± 3.9,58.3 ± 5.0,78.8 ± 2.6
+16,"Tip-Adapter, +real",76.8 ± 3.3,74.3 ± 3.4,72.0 ± 3.3,76.2 ± 3.0
+16,"Fixed fusion, +real",78.5 ± 2.9,75.4 ± 3.5,73.9 ± 3.4,78.8 ± 2.6
+16,"Noise-aware fusion, +real (proposed)",79.0 ± 2.6,75.8 ± 3.7,73.9 ± 3.6,78.8 ± 2.6

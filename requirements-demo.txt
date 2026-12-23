@@ -1,0 +1,4 @@
+# Only needed for the demo (python demo/app.py). Install after requirements.txt:
+#   pip install -r requirements-demo.txt
+gradio==5.49.1
+huggingface-hub<1.0   # keeps transformers==4.44.2 (used by laion_clap) working

@@ -1,0 +1,486 @@
+true,predicted,count
+wind,train,32
+vacuum cleaner,washing machine,29
+airplane,helicopter,23
+thunderstorm,train,23
+helicopter,washing machine,22
+thunderstorm,wind,22
+washing machine,helicopter,20
+airplane,wind,20
+sneezing,coughing,18
+engine,washing machine,17
+airplane,train,16
+footsteps,door wood knock,15
+airplane,washing machine,15
+engine,helicopter,15
+washing machine,train,14
+wind,sea waves,12
+snoring,drinking sipping,12
+crackling fire,can opening,12
+water drops,clock tick,10
+sea waves,wind,10
+train,washing machine,10
+engine,train,10
+breathing,drinking sipping,10
+crying baby,cat,9
+laughing,crying baby,9
+chainsaw,vacuum cleaner,9
+helicopter,train,9
+washing machine,vacuum cleaner,9
+breathing,sneezing,9
+rooster,hen,9
+wind,washing machine,8
+water drops,drinking sipping,8
+fireworks,drinking sipping,8
+hand saw,brushing teeth,7
+rain,crackling fire,7
+helicopter,wind,7
+hand saw,breathing,7
+mouse click,can opening,7
+snoring,car horn,7
+wind,helicopter,7
+washing machine,engine,7
+door wood knock,train,7
+thunderstorm,coughing,7
+sea waves,train,6
+fireworks,crackling fire,6
+fireworks,footsteps,6
+rain,washing machine,6
+can opening,mouse click,6
+mouse click,keyboard typing,6
+door wood creaks,door wood knock,6
+wind,chirping birds,6
+wind,car horn,6
+laughing,hen,6
+hand saw,washing machine,6
+keyboard typing,mouse click,6
+vacuum cleaner,helicopter,6
+wind,airplane,6
+helicopter,car horn,6
+mouse click,crackling fire,6
+breathing,train,6
+footsteps,train,6
+engine,chainsaw,6
+mouse click,clock tick,6
+door wood knock,coughing,6
+drinking sipping,pouring water,5
+breathing,snoring,5
+chainsaw,washing machine,5
+clock alarm,car horn,5
+helicopter,engine,5
+door wood knock,drinking sipping,5
+siren,washing machine,5
+chirping birds,crickets,5
+clapping,rain,5
+coughing,sneezing,5
+footsteps,washing machine,5
+train,wind,5
+car horn,train,5
+drinking sipping,coughing,5
+snoring,train,5
+coughing,siren,5
+crackling fire,helicopter,5
+drinking sipping,snoring,5
+thunderstorm,helicopter,5
+crackling fire,car horn,5
+clock tick,clock alarm,5
+breathing,coughing,4
+thunderstorm,drinking sipping,4
+glass breaking,car horn,4
+can opening,sneezing,4
+hen,crying baby,4
+clock tick,washing machine,4
+chirping birds,hen,4
+engine,crackling fire,4
+airplane,car horn,4
+chainsaw,helicopter,4
+airplane,vacuum cleaner,4
+chainsaw,engine,4
+drinking sipping,can opening,4
+wind,can opening,4
+drinking sipping,pig,4
+wind,rain,4
+helicopter,airplane,4
+crickets,frog,4
+hand saw,laughing,4
+mouse click,car horn,4
+wind,vacuum cleaner,4
+siren,car horn,4
+fireworks,washing machine,4
+insects,drinking sipping,4
+airplane,engine,4
+mouse click,door wood knock,4
+fireworks,door wood knock,4
+footsteps,can opening,3
+coughing,car horn,3
+snoring,can opening,3
+breathing,airplane,3
+water drops,clock alarm,3
+footsteps,sneezing,3
+clapping,footsteps,3
+thunderstorm,fireworks,3
+hand saw,pig,3
+door wood creaks,washing machine,3
+crackling fire,drinking sipping,3
+door wood creaks,crackling fire,3
+mouse click,drinking sipping,3
+fireworks,train,3
+fireworks,coughing,3
+crackling fire,glass breaking,3
+footsteps,crackling fire,3
+engine,drinking sipping,3
+thunderstorm,washing machine,3
+thunderstorm,sneezing,3
+footsteps,wind,3
+footsteps,clapping,3
+crackling fire,clapping,3
+mouse click,train,3
+door wood creaks,crying baby,3
+sneezing,can opening,3
+siren,train,3
+rain,helicopter,3
+chainsaw,car horn,3
+airplane,rain,3
+breathing,wind,3
+fireworks,car horn,3
+glass breaking,can opening,3
+drinking sipping,footsteps,3
+washing machine,airplane,3
+hen,crow,3
+drinking sipping,car horn,3
+snoring,breathing,3
+keyboard typing,crackling fire,3
+can opening,engine,3
+sneezing,car horn,3
+train,rain,3
+hand saw,train,3
+car horn,rain,3
+water drops,pouring water,3
+snoring,washing machine,3
+snoring,pig,3
+thunderstorm,car horn,3
+cow,crow,3
+helicopter,vacuum cleaner,3
+pig,frog,3
+siren,wind,3
+door wood knock,washing machine,3
+vacuum cleaner,train,3
+hen,pig,2
+door wood creaks,train,2
+door wood knock,siren,2
+insects,wind,2
+brushing teeth,train,2
+chirping birds,siren,2
+pig,crying baby,2
+door wood knock,car horn,2
+clock alarm,chainsaw,2
+coughing,train,2
+thunderstorm,airplane,2
+car horn,clock alarm,2
+crickets,wind,2
+dog,hen,2
+chainsaw,wind,2
+door wood creaks,siren,2
+crackling fire,vacuum cleaner,2
+brushing teeth,drinking sipping,2
+laughing,car horn,2
+can opening,clock alarm,2
+drinking sipping,sneezing,2
+brushing teeth,dog,2
+fireworks,clapping,2
+breathing,car horn,2
+insects,helicopter,2
+breathing,glass breaking,2
+glass breaking,sneezing,2
+cow,siren,2
+vacuum cleaner,car horn,2
+wind,clapping,2
+crickets,engine,2
+can opening,crackling fire,2
+glass breaking,train,2
+sneezing,train,2
+sheep,cat,2
+crackling fire,airplane,2
+breathing,helicopter,2
+door wood creaks,wind,2
+sea waves,glass breaking,2
+airplane,drinking sipping,2
+sheep,cow,2
+clapping,helicopter,2
+fireworks,sneezing,2
+snoring,siren,2
+insects,door wood knock,2
+helicopter,chirping birds,2
+insects,hen,2
+sneezing,glass breaking,2
+sneezing,cat,2
+engine,rain,2
+hand saw,vacuum cleaner,2
+door wood knock,can opening,2
+thunderstorm,can opening,2
+car horn,sheep,2
+frog,hen,2
+rooster,train,2
+crackling fire,mouse click,2
+fireworks,can opening,2
+dog,cat,2
+door wood knock,glass breaking,2
+chainsaw,cow,2
+clock alarm,washing machine,2
+crickets,insects,2
+engine,can opening,2
+coughing,crying baby,2
+pouring water,water drops,2
+pig,cat,2
+engine,airplane,2
+laughing,sheep,2
+laughing,drinking sipping,2
+fireworks,glass breaking,2
+glass breaking,crackling fire,2
+mouse click,water drops,2
+drinking sipping,breathing,2
+wind,insects,2
+engine,vacuum cleaner,2
+helicopter,rain,2
+pouring water,drinking sipping,2
+insects,snoring,2
+drinking sipping,train,2
+wind,thunderstorm,2
+insects,train,2
+sneezing,laughing,2
+sneezing,siren,1
+clapping,car horn,1
+clock alarm,hand saw,1
+footsteps,car horn,1
+keyboard typing,door wood knock,1
+toilet flush,crackling fire,1
+door wood creaks,crickets,1
+wind,engine,1
+brushing teeth,car horn,1
+crickets,washing machine,1
+water drops,toilet flush,1
+crickets,cow,1
+hand saw,engine,1
+clock alarm,crickets,1
+sneezing,cow,1
+insects,brushing teeth,1
+pig,hen,1
+siren,helicopter,1
+cow,door wood knock,1
+door wood creaks,helicopter,1
+crackling fire,rain,1
+crying baby,chirping birds,1
+sea waves,helicopter,1
+sneezing,crow,1
+frog,helicopter,1
+washing machine,chainsaw,1
+dog,cow,1
+glass breaking,engine,1
+thunderstorm,rain,1
+clapping,crackling fire,1
+clapping,can opening,1
+can opening,helicopter,1
+sheep,frog,1
+washing machine,wind,1
+sea waves,rain,1
+mouse click,vacuum cleaner,1
+snoring,engine,1
+drinking sipping,sea waves,1
+washing machine,rain,1
+sneezing,crackling fire,1
+mouse click,clock alarm,1
+pig,washing machine,1
+can opening,car horn,1
+helicopter,sea waves,1
+crickets,rain,1
+drinking sipping,helicopter,1
+door wood knock,footsteps,1
+mouse click,chirping birds,1
+keyboard typing,fireworks,1
+engine,fireworks,1
+insects,hand saw,1
+sea waves,airplane,1
+airplane,crackling fire,1
+crickets,airplane,1
+train,sea waves,1
+mouse click,airplane,1
+glass breaking,siren,1
+can opening,washing machine,1
+keyboard typing,train,1
+train,cow,1
+rain,sea waves,1
+cow,train,1
+fireworks,clock alarm,1
+car horn,hand saw,1
+laughing,wind,1
+fireworks,wind,1
+mouse click,engine,1
+clapping,train,1
+pig,crow,1
+insects,car horn,1
+can opening,vacuum cleaner,1
+can opening,siren,1
+footsteps,siren,1
+insects,crickets,1
+engine,car horn,1
+chainsaw,siren,1
+rain,wind,1
+thunderstorm,siren,1
+drinking sipping,washing machine,1
+car horn,wind,1
+can opening,train,1
+wind,siren,1
+engine,cow,1
+crackling fire,wind,1
+toilet flush,clock alarm,1
+water drops,siren,1
+cow,wind,1
+footsteps,water drops,1
+insects,chainsaw,1
+snoring,airplane,1
+can opening,glass breaking,1
+cow,sheep,1
+door wood knock,helicopter,1
+sheep,wind,1
+breathing,chainsaw,1
+footsteps,rain,1
+dog,chirping birds,1
+sneezing,pig,1
+coughing,wind,1
+drinking sipping,wind,1
+laughing,siren,1
+church bells,clock alarm,1
+laughing,clock alarm,1
+dog,wind,1
+chirping birds,frog,1
+clock tick,train,1
+airplane,clock alarm,1
+sneezing,engine,1
+engine,siren,1
+siren,clock alarm,1
+airplane,cat,1
+can opening,drinking sipping,1
+crackling fire,fireworks,1
+insects,laughing,1
+snoring,coughing,1
+airplane,clapping,1
+clock tick,can opening,1
+train,coughing,1
+breathing,pig,1
+clock tick,mouse click,1
+clock tick,hen,1
+breathing,crying baby,1
+car horn,drinking sipping,1
+laughing,clapping,1
+toilet flush,can opening,1
+snoring,crying baby,1
+train,drinking sipping,1
+washing machine,clapping,1
+footsteps,fireworks,1
+glass breaking,coughing,1
+hand saw,can opening,1
+engine,coughing,1
+footsteps,pig,1
+laughing,can opening,1
+footsteps,drinking sipping,1
+train,can opening,1
+brushing teeth,laughing,1
+brushing teeth,can opening,1
+laughing,coughing,1
+crackling fire,crying baby,1
+water drops,washing machine,1
+crow,pig,1
+chainsaw,train,1
+water drops,can opening,1
+airplane,can opening,1
+crow,crying baby,1
+vacuum cleaner,laughing,1
+mouse click,washing machine,1
+insects,crying baby,1
+washing machine,drinking sipping,1
+clock tick,drinking sipping,1
+wind,footsteps,1
+sheep,crow,1
+wind,laughing,1
+frog,coughing,1
+wind,drinking sipping,1
+chainsaw,brushing teeth,1
+chirping birds,airplane,1
+airplane,laughing,1
+engine,door wood knock,1
+can opening,coughing,1
+breathing,brushing teeth,1
+rain,train,1
+door wood creaks,drinking sipping,1
+hand saw,drinking sipping,1
+crickets,coughing,1
+clock alarm,train,1
+hand saw,crying baby,1
+mouse click,crying baby,1
+keyboard typing,coughing,1
+hen,laughing,1
+cow,drinking sipping,1
+breathing,laughing,1
+water drops,glass breaking,1
+cow,pig,1
+helicopter,drinking sipping,1
+can opening,clapping,1
+airplane,sea waves,1
+hand saw,snoring,1
+mouse click,fireworks,1
+washing machine,pouring water,1
+crickets,glass breaking,1
+cow,car horn,1
+toilet flush,washing machine,1
+rooster,cat,1
+washing machine,thunderstorm,1
+footsteps,keyboard typing,1
+church bells,glass breaking,1
+glass breaking,washing machine,1
+coughing,laughing,1
+crickets,vacuum cleaner,1
+insects,airplane,1
+keyboard typing,rain,1
+mouse click,helicopter,1
+train,vacuum cleaner,1
+glass breaking,footsteps,1
+engine,insects,1
+crickets,can opening,1
+helicopter,snoring,1
+car horn,washing machine,1
+sneezing,water drops,1
+door wood creaks,clock alarm,1
+footsteps,vacuum cleaner,1
+hand saw,water drops,1
+washing machine,glass breaking,1
+airplane,sneezing,1
+helicopter,glass breaking,1
+clock tick,glass breaking,1
+snoring,brushing teeth,1
+airplane,glass breaking,1
+breathing,washing machine,1
+crackling fire,washing machine,1
+wind,coughing,1
+frog,crying baby,1
+frog,cat,1
+wind,glass breaking,1
+fireworks,chirping birds,1
+fireworks,door wood creaks,1
+toilet flush,laughing,1
+helicopter,can opening,1
+siren,cow,1
+thunderstorm,glass breaking,1
+insects,washing machine,1
+rain,glass breaking,1
+church bells,sneezing,1
+thunderstorm,vacuum cleaner,1
+door wood creaks,cat,1
+keyboard typing,sneezing,1
+pig,rooster,1
+sneezing,hen,1
+helicopter,coughing,1
+mouse click,sneezing,1
+washing machine,toilet flush,1
+insects,glass breaking,1
+keyboard typing,can opening,1
+water drops,wind,1

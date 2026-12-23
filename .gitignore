@@ -1,0 +1,8 @@
+data/
+checkpoints/
+.venv/
+results_smoke/
+results/embeddings/us8k/
+__pycache__/
+*.pyc
+*.part
